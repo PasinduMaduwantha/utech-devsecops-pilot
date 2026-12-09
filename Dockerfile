@@ -8,7 +8,8 @@ RUN mvn -B package -DskipTests
 
 # Stage 2: Minimal non-root runtime
 FROM eclipse-temurin:17-jre-alpine
-RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+RUN apk update && apk upgrade --no-cache \
+    && addgroup -S appgroup && adduser -S appuser -G appgroup
 WORKDIR /app
 COPY --from=build /app/target/devsecops-pilot-1.0.0.jar app.jar
 RUN chown appuser:appgroup app.jar
