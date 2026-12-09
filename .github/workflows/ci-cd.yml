@@ -31,7 +31,7 @@ jobs:
         run: docker build -t ${{ env.SERVICE_NAME }}:${{ github.sha }} .
 
       - name: Trivy Container Vulnerability Scan
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ env.SERVICE_NAME }}:${{ github.sha }}
           format: table
@@ -41,7 +41,7 @@ jobs:
 
   deploy-gcp:
     needs: test-and-scan
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.ENABLE_GCP_DEPLOY == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
