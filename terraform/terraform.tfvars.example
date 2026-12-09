@@ -1,0 +1,5 @@
+project_id       = "your-gcp-project-id"
+region           = "asia-southeast1"
+environment      = "prod"
+service_name     = "utech-erp-pilot"
+jwt_secret_value = "replace-with-a-strong-32-char-secret-key!"

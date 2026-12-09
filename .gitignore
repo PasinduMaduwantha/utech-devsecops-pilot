@@ -1,0 +1,17 @@
+target/
+.mvn/
+*.log
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+*.tfvars
+!terraform.tfvars.example
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store

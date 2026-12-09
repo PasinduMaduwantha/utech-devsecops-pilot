@@ -1,0 +1,17 @@
+server:
+  port: ${PORT:8080}
+
+app:
+  jwt:
+    # Override via GCP Secret Manager / env var in production (must be >= 32 chars for HS256)
+    secret: ${JWT_SECRET:dev-only-change-me-in-production-32bytes-min!}
+    expiration-ms: 3600000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: when_authorized
